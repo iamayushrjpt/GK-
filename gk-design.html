@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GK Design — Home Décor & Furniture</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF8F4;
+    --charcoal: #1C1C1A;
+    --deep: #0D0D0B;
+    --gold: #C9A96E;
+    --gold-light: #E8D4A8;
+    --terracotta: #C47B56;
+    --text-muted: #7A7670;
+    --border: rgba(201,169,110,0.25);
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; background: var(--warm-white); color: var(--charcoal); overflow-x: hidden; }
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(250,248,244,0.97); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px; height: 70px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem; font-weight: 600; letter-spacing: 4px;
+    color: var(--charcoal); cursor: pointer; user-select: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+  .nav-links a {
+    font-size: 0.75rem; font-weight: 400; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--charcoal);
+    cursor: pointer; transition: color 0.3s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--gold);
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+  .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+  /* Admin nav item — hidden by default, shown only when logged in */
+  #nav-admin-item { display: none; }
+  #nav-admin-item a { color: var(--gold) !important; }
+  .admin-avatar {
+    display: none; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--gold); align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 600; color: var(--deep);
+    cursor: pointer; letter-spacing: 0;
+  }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--charcoal); transition: all 0.3s; }
+  .mobile-menu {
+    display: none; position: fixed; top: 70px; left: 0; right: 0; z-index: 999;
+    background: var(--warm-white); border-bottom: 1px solid var(--border);
+    padding: 24px 30px; flex-direction: column; gap: 20px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; color: var(--charcoal); cursor: pointer; }
+  #mob-admin-item { display: none; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+    background: var(--charcoal); color: var(--gold);
+    padding: 14px 28px; font-size: 0.8rem; letter-spacing: 1.5px;
+    text-transform: uppercase; border-left: 3px solid var(--gold);
+    transform: translateY(80px); opacity: 0;
+    transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+    pointer-events: none;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1C1C1A 0%, #2D2B27 50%, #1C1C1A 100%);
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23C9A96E' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-content {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 60px 80px 80px; position: relative; z-index: 1;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .hero-eyebrow::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--cream); margin-bottom: 28px;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-desc {
+    font-size: 0.9rem; font-weight: 300; line-height: 1.9;
+    color: rgba(245,240,232,0.6); max-width: 400px; margin-bottom: 48px;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--gold); color: var(--deep);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase;
+    padding: 16px 38px; border: none; cursor: pointer; transition: all 0.3s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateX(4px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: transparent; color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem; font-weight: 400; letter-spacing: 3px; text-transform: uppercase;
+    padding: 15px 38px; border: 1px solid rgba(245,240,232,0.3);
+    cursor: pointer; transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-visual { position: relative; overflow: hidden; }
+  .hero-img-placeholder {
+    width: 100%; height: 100%; min-height: 100vh;
+    background: linear-gradient(160deg, #2A2520 0%, #3D3328 40%, #1E1B16 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9rem;
+  }
+  .hero-overlay-card {
+    position: absolute; bottom: 50px; left: -30px;
+    background: var(--gold); padding: 24px 32px; min-width: 175px;
+  }
+  .hero-overlay-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem; font-weight: 300; color: var(--deep); line-height: 1;
+  }
+  .hero-overlay-label {
+    font-size: 0.62rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--deep); opacity: 0.7; margin-top: 6px;
+  }
+  .hero-badges { display: flex; gap: 20px; margin-top: 40px; flex-wrap: wrap; }
+  .hero-badge {
+    font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(245,240,232,0.35); display: flex; align-items: center; gap: 8px;
+  }
+  .hero-badge::before { content: '◆'; font-size: 0.38rem; color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  .section { padding: 100px 80px; }
+  .section-label {
+    font-size: 0.68rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section-label::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 400; line-height: 1.2; color: var(--charcoal); margin-bottom: 18px;
+  }
+  .section-title em { font-style: italic; color: var(--terracotta); }
+  .section-sub { font-size: 0.87rem; font-weight: 300; line-height: 1.9; color: var(--text-muted); max-width: 540px; }
+
+  /* ── MARQUEE ── */
+  .marquee-strip { background: var(--charcoal); padding: 14px 0; overflow: hidden; }
+  .marquee-inner { display: flex; gap: 60px; animation: marquee 22s linear infinite; white-space: nowrap; }
+  .marquee-item {
+    font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold-light); flex-shrink: 0;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .marquee-item::after { content: '✦'; font-size: 0.45rem; color: var(--gold); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── CATEGORY GRID ── */
+  .categories-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; margin-top: 56px; }
+  .cat-card {
+    position: relative; height: 400px; overflow: hidden;
+    cursor: pointer; background: var(--charcoal);
+  }
+  .cat-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; transition: transform 0.8s ease;
+  }
+  .cat-card:hover .cat-placeholder { transform: scale(1.07); }
+  .cat-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 36px 32px;
+    background: linear-gradient(transparent, rgba(13,13,11,0.88));
+  }
+  .cat-name { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 400; color: var(--cream); margin-bottom: 6px; }
+  .cat-count { font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+  .cat-arrow {
+    position: absolute; top: 24px; right: 24px;
+    width: 42px; height: 42px; border: 1px solid rgba(245,240,232,0.25);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cream); opacity: 0; transition: all 0.3s;
+  }
+  .cat-card:hover .cat-arrow { opacity: 1; background: var(--gold); border-color: var(--gold); color: var(--deep); }
+
+  /* ── PRODUCT CARDS — FIXED UNIFORM SIZE ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 36px;
+  }
+  .product-card { cursor: pointer; transition: transform 0.35s; background: #fff; }
+  .product-card:hover { transform: translateY(-7px); }
+
+  /* KEY FIX: fixed aspect-ratio container, no overflow */
+  .product-card-img {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;          /* exact 4:5 for every card */
+    overflow: hidden;
+    background: var(--cream);
+    flex-shrink: 0;
+  }
+  /* images fill the box and are cropped uniformly */
+  .product-card-img img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    transition: transform 0.7s ease;
+    display: block;
+  }
+  .product-card:hover .product-card-img img { transform: scale(1.07); }
+  .product-emoji-placeholder {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4.5rem;
+    background: linear-gradient(135deg, #F0EBE1, #E0D8C8);
+  }
+  .product-badge {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--terracotta); color: white;
+    font-size: 0.58rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 5px 11px; z-index: 2;
+  }
+  .product-info { padding: 20px 0 0; }
+  .product-cat { font-size: 0.62rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 7px; }
+  .product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; color: var(--charcoal); margin-bottom: 7px; line-height: 1.35; }
+  .product-price { font-size: 0.95rem; font-weight: 500; color: var(--terracotta); letter-spacing: 0.5px; }
+
+  /* ── PRODUCTS PAGE HEADER ── */
+  .products-header {
+    padding: 120px 80px 56px;
+    background: var(--charcoal); position: relative; overflow: hidden;
+  }
+  .products-header::before {
+    content: 'COLLECTION'; position: absolute; right: 40px; bottom: -24px;
+    font-family: 'Cormorant Garamond', serif; font-size: 7rem; font-weight: 300;
+    color: rgba(201,169,110,0.07); letter-spacing: -1px; pointer-events: none;
+  }
+  .filter-bar {
+    padding: 26px 80px;
+    background: var(--warm-white); border-bottom: 1px solid var(--border);
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .filter-btn {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 9px 22px; border: 1px solid var(--border);
+    background: transparent; color: var(--text-muted);
+    cursor: pointer; transition: all 0.25s;
+  }
+  .filter-btn.active, .filter-btn:hover { background: var(--charcoal); color: var(--gold); border-color: var(--charcoal); }
+  .collection-grid-wrap { padding: 56px 80px 80px; }
+
+  /* ── PRODUCT DETAIL ── */
+  #page-product { padding-top: 70px; }
+  .product-detail-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 70px); }
+
+  /* Gallery — fixed sizes */
+  .product-gallery { background: var(--cream); }
+  .main-img-wrap {
+    position: sticky; top: 70px; height: calc(100vh - 70px);
+    display: flex; flex-direction: column; padding: 36px;
+  }
+  /* main image area: fills available space, strictly contained */
+  .main-img-box {
+    flex: 1; min-height: 0;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; background: var(--cream);
+  }
+  .main-img-box img {
+    width: 100%; height: 100%;
+    object-fit: contain; object-position: center; display: block;
+  }
+  .main-img-emoji {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem;
+    background: linear-gradient(135deg, #EDE7DA, #E0D8C8);
+  }
+  /* thumbnails — fixed equal size */
+  .thumb-row { display: flex; gap: 8px; margin-top: 16px; justify-content: center; flex-wrap: wrap; }
+  .thumb {
+    width: 68px; height: 68px;
+    border: 2px solid transparent; cursor: pointer;
+    transition: border-color 0.2s; overflow: hidden;
+    flex-shrink: 0; background: #D8D0C0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+  .thumb.active { border-color: var(--gold); }
+
+  .product-detail-info { padding: 80px 56px; display: flex; flex-direction: column; justify-content: center; }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-muted); cursor: pointer; margin-bottom: 44px;
+    border: none; background: none; transition: color 0.3s;
+  }
+  .back-btn:hover { color: var(--gold); }
+  .detail-cat { font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .detail-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem,3vw,2.8rem); font-weight: 400; line-height: 1.2; color: var(--charcoal); margin-bottom: 14px; }
+  .detail-price { font-size: 1.45rem; font-weight: 400; color: var(--terracotta); margin-bottom: 28px; }
+  .detail-divider { height: 1px; background: var(--border); margin: 28px 0; }
+  .detail-desc { font-size: 0.88rem; font-weight: 300; line-height: 2; color: var(--text-muted); margin-bottom: 32px; }
+  .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 36px; }
+  .spec-label { font-size: 0.62rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+  .spec-val { font-size: 0.88rem; font-weight: 300; color: var(--charcoal); }
+  .whatsapp-btn {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    background: #25D366; color: white;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    padding: 18px; border: none; cursor: pointer; text-decoration: none;
+    transition: all 0.3s; width: 100%;
+  }
+  .whatsapp-btn:hover { background: #1EBE5C; transform: translateY(-2px); }
+
+  /* ── ABOUT ── */
+  .about-hero {
+    padding: 140px 80px 80px;
+    background: var(--charcoal);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-visual {
+    height: 480px; background: #2D2B27;
+    display: flex; align-items: center; justify-content: center; font-size: 7rem;
+  }
+  .about-stat-band { display: grid; grid-template-columns: repeat(4,1fr); background: var(--gold); }
+  .stat-block { padding: 48px 36px; border-right: 1px solid rgba(13,13,11,0.15); }
+  .stat-block:last-child { border-right: none; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; color: var(--deep); line-height: 1; margin-bottom: 8px; }
+  .stat-desc { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--deep); opacity: 0.65; }
+  .about-body { padding: 96px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+  .about-body p { font-size: 0.88rem; font-weight: 300; line-height: 2.1; color: var(--text-muted); }
+  .values-list { list-style: none; display: flex; flex-direction: column; gap: 22px; }
+  .value-item { display: flex; gap: 18px; align-items: flex-start; }
+  .value-icon { font-size: 1.1rem; margin-top: 2px; flex-shrink: 0; }
+  .value-text h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; margin-bottom: 5px; }
+  .value-text p { font-size: 0.82rem; font-weight: 300; line-height: 1.8; color: var(--text-muted); }
+
+  /* ── CONTACT ── */
+  .contact-hero { padding: 120px 80px 50px; background: var(--charcoal); }
+  .contact-layout { padding: 80px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+  .contact-form { display: flex; flex-direction: column; gap: 22px; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  .form-label { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); }
+  .form-input, .form-textarea, .form-select {
+    border: 1px solid var(--border); background: transparent;
+    padding: 13px 16px; font-family: 'Jost', sans-serif;
+    font-size: 0.87rem; color: var(--charcoal);
+    transition: border-color 0.3s; outline: none; width: 100%;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-textarea { min-height: 110px; resize: vertical; }
+  .contact-info { display: flex; flex-direction: column; gap: 32px; }
+  .contact-item { display: flex; gap: 18px; align-items: flex-start; }
+  .contact-icon { font-size: 1.25rem; flex-shrink: 0; margin-top: 3px; }
+  .contact-item h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; margin-bottom: 5px; }
+  .contact-item p { font-size: 0.84rem; font-weight: 300; color: var(--text-muted); line-height: 1.8; }
+  .wa-contact-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #25D366; color: white; border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 12px 28px; cursor: pointer; transition: all 0.3s; margin-top: 10px;
+  }
+  .wa-contact-btn:hover { background: #1EBE5C; }
+
+  /* ── ADMIN LOGIN ── */
+  .admin-login-page {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: var(--charcoal); padding: 20px;
+  }
+  .login-box {
+    background: var(--warm-white); padding: 60px 56px;
+    width: 100%; max-width: 440px; position: relative;
+  }
+  .login-box::after {
+    content: ''; position: absolute;
+    top: -4px; left: -4px; right: -4px; bottom: -4px;
+    border: 1px solid var(--gold); z-index: -1;
+  }
+  .login-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; text-align: center; margin-bottom: 6px; }
+  .login-sub { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); text-align: center; margin-bottom: 44px; }
+  .login-error { color: var(--terracotta); font-size: 0.8rem; text-align: center; margin-bottom: 14px; display: none; padding: 10px; background: rgba(196,123,86,0.08); }
+  .login-form { display: flex; flex-direction: column; gap: 20px; }
+  .hint-text { font-size: 0.68rem; color: var(--text-muted); text-align: center; margin-top: 20px; line-height: 1.8; }
+  .hint-text strong { color: var(--gold); }
+
+  /* ── ADMIN DASHBOARD ── */
+  .admin-layout { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+  .admin-sidebar {
+    background: var(--charcoal); padding: 0;
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    display: flex; flex-direction: column;
+  }
+  .admin-sidebar-logo {
+    padding: 28px 28px 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; color: var(--gold); letter-spacing: 2px;
+    border-bottom: 1px solid rgba(201,169,110,0.12); margin-bottom: 12px;
+  }
+  .admin-sidebar-logo small { display: block; font-family: 'Jost', sans-serif; font-size: 0.62rem; letter-spacing: 1px; color: rgba(245,240,232,0.3); margin-top: 4px; font-weight: 300; }
+  .admin-nav-btn {
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 28px; cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem; letter-spacing: 1px; color: rgba(245,240,232,0.45);
+    transition: all 0.22s; border: none; background: none; width: 100%; text-align: left;
+    border-left: 3px solid transparent;
+  }
+  .admin-nav-btn:hover, .admin-nav-btn.active {
+    color: var(--gold); background: rgba(201,169,110,0.06); border-left-color: var(--gold);
+  }
+  .admin-nav-btn .nav-icon { font-size: 1rem; }
+  .admin-logout-area { margin-top: auto; padding: 20px 28px; border-top: 1px solid rgba(201,169,110,0.1); }
+  .btn-logout {
+    width: 100%; background: transparent; border: 1px solid var(--terracotta);
+    color: var(--terracotta); font-family: 'Jost', sans-serif;
+    font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 10px; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-logout:hover { background: var(--terracotta); color: white; }
+
+  .admin-content { background: #EEEBE5; padding: 40px; overflow-y: auto; }
+  .admin-panel { display: none; }
+  .admin-panel.active { display: block; }
+  .admin-page-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; flex-wrap: wrap; gap: 14px; }
+  .admin-page-title { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 400; }
+
+  /* Admin product grid — FIXED uniform cards */
+  .admin-products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 22px;
+  }
+  .admin-product-card { background: white; overflow: hidden; }
+  /* FIXED size image in admin */
+  .admin-card-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;         /* fixed ratio in admin list */
+    overflow: hidden;
+    background: #EDE7DA;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    position: relative;
+  }
+  .admin-card-img img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center; display: block;
+  }
+  .admin-card-body { padding: 14px 16px 0; }
+  .admin-card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .admin-card-meta { font-size: 0.75rem; color: var(--text-muted); }
+  .admin-card-badge { display: inline-block; font-size: 0.58rem; letter-spacing: 1.5px; text-transform: uppercase; background: var(--gold); color: var(--deep); padding: 2px 8px; margin-top: 6px; }
+  .admin-card-actions { display: flex; gap: 8px; padding: 12px 16px 16px; }
+  .btn-edit {
+    flex: 1; background: var(--gold); color: var(--deep); border: none;
+    font-family: 'Jost', sans-serif;
+    padding: 8px; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; transition: 0.2s;
+  }
+  .btn-edit:hover { background: var(--gold-light); }
+  .btn-delete {
+    flex: 1; background: transparent; color: var(--terracotta); border: 1px solid var(--terracotta);
+    font-family: 'Jost', sans-serif;
+    padding: 8px; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; transition: 0.2s;
+  }
+  .btn-delete:hover { background: var(--terracotta); color: white; }
+
+  /* Admin form card */
+  .admin-card { background: white; padding: 36px; margin-bottom: 22px; }
+  .admin-form { display: flex; flex-direction: column; gap: 20px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .btn-submit {
+    background: var(--charcoal); color: var(--gold); border: none;
+    font-family: 'Jost', sans-serif;
+    padding: 14px 38px; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    cursor: pointer; transition: 0.3s; align-self: flex-start;
+  }
+  .btn-submit:hover { background: var(--gold); color: var(--deep); }
+  .btn-cancel {
+    background: transparent; color: var(--text-muted); border: 1px solid var(--border);
+    font-family: 'Jost', sans-serif;
+    padding: 13px 28px; font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(13,13,11,0.72); z-index: 2000;
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box { background: white; padding: 44px; max-width: 660px; width: 100%; max-height: 90vh; overflow-y: auto; }
+  .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 26px; }
+  .modal-actions { display: flex; gap: 12px; margin-top: 24px; justify-content: flex-end; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--charcoal); padding: 76px 80px 36px; border-top: 1px solid rgba(201,169,110,0.15); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 56px; margin-bottom: 56px; }
+  .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--cream); letter-spacing: 3px; margin-bottom: 14px; }
+  .footer-brand span { color: var(--gold); }
+  .footer-desc { font-size: 0.82rem; font-weight: 300; line-height: 1.9; color: rgba(245,240,232,0.4); }
+  .footer-col-title { font-size: 0.62rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  .footer-links a { font-size: 0.82rem; font-weight: 300; color: rgba(245,240,232,0.4); cursor: pointer; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--cream); }
+  .footer-bottom { border-top: 1px solid rgba(201,169,110,0.12); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 0.72rem; color: rgba(245,240,232,0.22); letter-spacing: 1px; }
+  .footer-social { display: flex; gap: 16px; }
+  .social-link { width: 36px; height: 36px; border: 1px solid rgba(201,169,110,0.22); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: rgba(245,240,232,0.35); cursor: pointer; transition: all 0.3s; }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-img-placeholder { min-height: 380px; }
+    .categories-grid { grid-template-columns: 1fr 1fr; }
+    .product-detail-grid { grid-template-columns: 1fr; }
+    .main-img-wrap { position: static; height: 65vw; min-height: 300px; max-height: 520px; }
+    .about-hero, .about-body { grid-template-columns: 1fr; }
+    .contact-layout { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .admin-layout { grid-template-columns: 1fr; }
+    .admin-sidebar { height: auto; position: static; flex-direction: row; flex-wrap: wrap; padding: 10px; }
+    .admin-sidebar-logo { display: none; }
+    .admin-logout-area { border: none; padding: 10px; margin-top: 0; }
+    nav { padding: 0 24px; }
+    .section, .collection-grid-wrap { padding-left: 28px; padding-right: 28px; }
+    .products-header, .contact-layout, .contact-hero, .about-hero, .about-body, .filter-bar { padding-left: 28px; padding-right: 28px; }
+    footer { padding: 56px 28px 28px; }
+    .hero-content { padding: 110px 28px 60px; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .categories-grid { grid-template-columns: 1fr; }
+    .about-stat-band { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+    .specs-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .admin-products-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 420px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .admin-products-grid { grid-template-columns: 1fr; }
+  }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  .fade-up { animation: fadeUp 0.65s ease forwards; }
+  .fade-up-d1 { animation: fadeUp 0.65s ease 0.12s forwards; opacity: 0; }
+  .fade-up-d2 { animation: fadeUp 0.65s ease 0.24s forwards; opacity: 0; }
+  .no-products { grid-column: 1/-1; text-align: center; padding: 80px 20px; color: var(--text-muted); font-size: 1rem; }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="navigate('home')">GK <span>Design</span></div>
+  <ul class="nav-links">
+    <li><a onclick="navigate('home')" id="nav-home">Home</a></li>
+    <li><a onclick="navigate('collection')" id="nav-collection">Collection</a></li>
+    <li><a onclick="navigate('about')" id="nav-about">About</a></li>
+    <li><a onclick="navigate('contact')" id="nav-contact">Contact</a></li>
+    <!-- Admin link — hidden, only shown after login -->
+    <li id="nav-admin-item"><a onclick="navigate('admin')" id="nav-admin">Admin</a></li>
+  </ul>
+  <!-- Avatar shown when logged in -->
+  <div class="admin-avatar" id="adminAvatar" onclick="navigate('admin')" title="Admin Panel">GK</div>
+  <div class="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="navigate('home');closeMobile()">Home</a>
+  <a onclick="navigate('collection');closeMobile()">Collection</a>
+  <a onclick="navigate('about');closeMobile()">About</a>
+  <a onclick="navigate('contact');closeMobile()">Contact</a>
+  <a id="mob-admin-item" onclick="navigate('admin');closeMobile()" style="color:var(--gold);display:none;">⚙ Admin Panel</a>
+</div>
+
+<!-- ══════════════════════════════
+     HOME
+══════════════════════════════ -->
+<div id="page-home" class="page">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Curated Luxury Interiors</div>
+      <h1 class="hero-title fade-up">Design That<br><em>Speaks</em> To<br>Your Soul</h1>
+      <p class="hero-desc fade-up-d1">Handcrafted furniture, bespoke home décor and artisan ceramics — each piece a testament to timeless elegance and masterful craft.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;" class="fade-up-d2">
+        <button class="btn-primary" onclick="navigate('collection')">Explore Collection →</button>
+        <button class="btn-outline" onclick="navigate('about')">Our Story</button>
+      </div>
+      <div class="hero-badges">
+        <span class="hero-badge">Handcrafted</span>
+        <span class="hero-badge">Sustainable</span>
+        <span class="hero-badge">Bespoke Orders</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-placeholder">🏺</div>
+      <div class="hero-overlay-card">
+        <div class="hero-overlay-num" id="heroCount">0</div>
+        <div class="hero-overlay-label">Unique Designs</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-strip">
+    <div class="marquee-inner">
+      <span class="marquee-item">Home Décor</span><span class="marquee-item">Furniture</span>
+      <span class="marquee-item">Ceramic Vases</span><span class="marquee-item">Artisan Craft</span>
+      <span class="marquee-item">Bespoke Design</span><span class="marquee-item">GK Design</span>
+      <span class="marquee-item">Home Décor</span><span class="marquee-item">Furniture</span>
+      <span class="marquee-item">Ceramic Vases</span><span class="marquee-item">Artisan Craft</span>
+      <span class="marquee-item">Bespoke Design</span><span class="marquee-item">GK Design</span>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-label">Browse by Category</div>
+    <h2 class="section-title">Curated <em>Collections</em></h2>
+    <p class="section-sub">Each category tells a different chapter of design excellence — from bold statement furniture to delicate ceramic art.</p>
+    <div class="categories-grid">
+      <div class="cat-card" onclick="filterAndNavigate('Furniture')">
+        <div class="cat-placeholder" style="background:linear-gradient(135deg,#2D2520,#3D3020)">🪑</div>
+        <div class="cat-info"><div class="cat-name">Furniture</div><div class="cat-count" id="cat-count-furniture">— Pieces</div></div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card" onclick="filterAndNavigate('Home Decor')">
+        <div class="cat-placeholder" style="background:linear-gradient(135deg,#2A2830,#20282A)">🕯️</div>
+        <div class="cat-info"><div class="cat-name">Home Décor</div><div class="cat-count" id="cat-count-home">— Pieces</div></div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card" onclick="filterAndNavigate('Vases')">
+        <div class="cat-placeholder" style="background:linear-gradient(135deg,#2A2820,#302A20)">🏺</div>
+        <div class="cat-info"><div class="cat-name">Vases</div><div class="cat-count" id="cat-count-vases">— Pieces</div></div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--charcoal);padding-top:76px;padding-bottom:76px;">
+    <div class="section-label" style="color:var(--gold)">Featured This Season</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;flex-wrap:wrap;gap:16px;">
+      <h2 class="section-title" style="color:var(--cream);margin-bottom:0;">Our Finest <em style="color:var(--gold)">Pieces</em></h2>
+      <button class="btn-outline" onclick="navigate('collection')">View All →</button>
+    </div>
+    <div class="products-grid" id="featuredGrid"></div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">GK <span>Design</span></div>
+        <p class="footer-desc">Where artistry meets living. Handcrafted home décor, bespoke furniture and artisan ceramics — each piece designed to become an heirloom.</p>
+      </div>
+      <div><div class="footer-col-title">Navigate</div><ul class="footer-links"><li><a onclick="navigate('home')">Home</a></li><li><a onclick="navigate('collection')">Collection</a></li><li><a onclick="navigate('about')">About</a></li><li><a onclick="navigate('contact')">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Categories</div><ul class="footer-links"><li><a onclick="filterAndNavigate('Furniture')">Furniture</a></li><li><a onclick="filterAndNavigate('Home Decor')">Home Décor</a></li><li><a onclick="filterAndNavigate('Vases')">Vases</a></li></ul></div>
+      <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a>📍 New Delhi, India</a></li><li><a>📞 +91 98765 43210</a></li><li><a>✉ hello@gkdesign.in</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 GK Design. All rights reserved.</div>
+      <div class="footer-social"><div class="social-link">in</div><div class="social-link">ig</div><div class="social-link">π</div></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════
+     COLLECTION
+══════════════════════════════ -->
+<div id="page-collection" class="page">
+  <div class="products-header">
+    <div class="section-label" style="color:var(--gold)">Curated Selection</div>
+    <h1 class="section-title" style="color:var(--cream);font-size:3rem;">The Full <em style="color:var(--gold)">Collection</em></h1>
+    <p class="section-sub" style="color:rgba(245,240,232,0.5)">Every piece individually crafted — a fusion of heritage technique and contemporary vision.</p>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="setFilter('All',this)">All</button>
+    <button class="filter-btn" onclick="setFilter('Furniture',this)">Furniture</button>
+    <button class="filter-btn" onclick="setFilter('Home Decor',this)">Home Décor</button>
+    <button class="filter-btn" onclick="setFilter('Vases',this)">Vases</button>
+  </div>
+  <div class="collection-grid-wrap">
+    <div class="products-grid" id="collectionGrid"></div>
+  </div>
+  <footer style="margin-top:0;">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <div class="footer-copy">© 2025 GK Design</div>
+      <button class="btn-primary" onclick="navigate('contact')" style="font-size:0.7rem;">Commission a Piece →</button>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════
+     PRODUCT DETAIL
+══════════════════════════════ -->
+<div id="page-product" class="page">
+  <div class="product-detail-grid">
+    <div class="product-gallery">
+      <div class="main-img-wrap">
+        <div class="main-img-box" id="mainImgBox">
+          <div class="main-img-emoji" id="mainImgEmoji">🏺</div>
+        </div>
+        <div class="thumb-row" id="thumbRow"></div>
+      </div>
+    </div>
+    <div class="product-detail-info">
+      <button class="back-btn" onclick="navigate('collection')">← Back to Collection</button>
+      <div class="detail-cat" id="detailCat"></div>
+      <h1 class="detail-name" id="detailName"></h1>
+      <div class="detail-price" id="detailPrice"></div>
+      <div class="detail-divider"></div>
+      <p class="detail-desc" id="detailDesc"></p>
+      <div class="specs-grid">
+        <div><div class="spec-label">Dimensions</div><div class="spec-val" id="detailSize">—</div></div>
+        <div><div class="spec-label">Material</div><div class="spec-val" id="detailMaterial">—</div></div>
+        <div><div class="spec-label">Finish</div><div class="spec-val" id="detailFinish">—</div></div>
+        <div><div class="spec-label">Lead Time</div><div class="spec-val" id="detailLead">—</div></div>
+      </div>
+      <div class="detail-divider"></div>
+      <a class="whatsapp-btn" id="whatsappBookBtn" href="#" target="_blank">
+        💬 &nbsp; Book via WhatsApp
+      </a>
+      <p style="font-size:0.7rem;color:var(--text-muted);text-align:center;margin-top:14px;letter-spacing:1px;">Product details are pre-filled in the message</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     ABOUT
+══════════════════════════════ -->
+<div id="page-about" class="page" style="padding-top:70px;">
+  <div class="about-hero">
+    <div>
+      <div class="section-label" style="color:var(--gold)">Our Story</div>
+      <h1 class="section-title" style="color:var(--cream)">Born From A <em style="color:var(--terracotta)">Passion</em> For Beautiful Spaces</h1>
+      <p class="section-sub" style="color:rgba(245,240,232,0.55);margin-bottom:22px;">GK Design began as a single studio where a dream of marrying Indian craft tradition with contemporary global aesthetics took shape — one handcrafted piece at a time.</p>
+      <p class="section-sub" style="color:rgba(245,240,232,0.45)">Today, each piece is still handcrafted by master artisans who have inherited centuries of skill — elevated by modern sensibility.</p>
+    </div>
+    <div class="about-visual">🏛️</div>
+  </div>
+  <div class="about-stat-band">
+    <div class="stat-block"><div class="stat-num">200+</div><div class="stat-desc">Unique Designs</div></div>
+    <div class="stat-block"><div class="stat-num">12</div><div class="stat-desc">Years of Craft</div></div>
+    <div class="stat-block"><div class="stat-num">1400+</div><div class="stat-desc">Happy Clients</div></div>
+    <div class="stat-block"><div class="stat-num">30+</div><div class="stat-desc">Cities Delivered</div></div>
+  </div>
+  <div class="about-body">
+    <div>
+      <div class="section-label">Philosophy</div>
+      <h2 class="section-title">We Believe Spaces <em>Shape</em> Lives</h2>
+      <p style="margin-bottom:18px;">Every object in a home tells a story. When you surround yourself with things crafted with intention and care, that energy becomes part of your daily life.</p>
+      <p>From the grain of a hand-selected teak to the glaze on an artisan vase, we obsess over every detail so that each piece becomes an heirloom — something to be passed down, not discarded.</p>
+    </div>
+    <div>
+      <div class="section-label">Our Values</div>
+      <ul class="values-list">
+        <li class="value-item"><span class="value-icon">♦</span><div class="value-text"><h4>Artisan Craft</h4><p>Every piece is handmade by skilled craftspeople, preserving traditional techniques.</p></div></li>
+        <li class="value-item"><span class="value-icon">♦</span><div class="value-text"><h4>Sustainable Sourcing</h4><p>Responsibly sourced materials — from reclaimed wood to ethically mined stone.</p></div></li>
+        <li class="value-item"><span class="value-icon">♦</span><div class="value-text"><h4>Bespoke Excellence</h4><p>Custom commissions welcome — we design pieces unique to your space.</p></div></li>
+        <li class="value-item"><span class="value-icon">♦</span><div class="value-text"><h4>Timeless Aesthetic</h4><p>We design for longevity — pieces that feel as beautiful in 30 years as today.</p></div></li>
+      </ul>
+    </div>
+  </div>
+  <footer><div class="footer-bottom" style="border-top:none;padding-top:0;"><div class="footer-copy">© 2025 GK Design. All rights reserved.</div></div></footer>
+</div>
+
+<!-- ══════════════════════════════
+     CONTACT
+══════════════════════════════ -->
+<div id="page-contact" class="page" style="padding-top:70px;">
+  <div class="contact-hero">
+    <div class="section-label" style="color:var(--gold)">Get In Touch</div>
+    <h1 class="section-title" style="color:var(--cream)">Let's Create Something <em style="color:var(--terracotta)">Beautiful</em></h1>
+  </div>
+  <div class="contact-layout">
+    <div>
+      <div class="section-label">Send a Message</div>
+      <h2 class="section-title" style="font-size:1.7rem;margin-bottom:32px;">Enquiry Form</h2>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Your Name</label><input class="form-input" type="text" placeholder="Full name"></div>
+          <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="you@example.com"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Subject</label><input class="form-input" type="text" placeholder="Product enquiry, custom order..."></div>
+        <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Tell us about your vision..."></textarea></div>
+        <button class="btn-submit" onclick="showToast('Message sent! We\'ll respond within 24 hours.')">Send Message →</button>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Find Us</div>
+      <h2 class="section-title" style="font-size:1.7rem;margin-bottom:32px;">Studio & Showroom</h2>
+      <div class="contact-info">
+        <div class="contact-item"><span class="contact-icon">📍</span><div><h4>Studio Address</h4><p>12, Design Quarter<br>Mehrauli, New Delhi — 110030</p></div></div>
+        <div class="contact-item"><span class="contact-icon">📞</span><div><h4>Phone & WhatsApp</h4><p>+91 98765 43210</p><button class="wa-contact-btn" onclick="window.open('https://wa.me/919876543210?text=Hello!%20I%20would%20like%20to%20enquire%20about%20GK%20Design%20pieces.','_blank')">💬 Chat on WhatsApp</button></div></div>
+        <div class="contact-item"><span class="contact-icon">🕐</span><div><h4>Studio Hours</h4><p>Mon–Sat: 10am–7pm<br>Sunday: By appointment</p></div></div>
+        <div class="contact-item"><span class="contact-icon">✉</span><div><h4>Email</h4><p>hello@gkdesign.in</p></div></div>
+      </div>
+    </div>
+  </div>
+  <footer style="background:var(--charcoal);">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;"><div class="footer-copy">© 2025 GK Design. All rights reserved.</div></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════
+     ADMIN PAGE
+══════════════════════════════ -->
+<div id="page-admin" class="page">
+
+  <!-- LOGIN (shown to everyone until authenticated) -->
+  <div class="admin-login-page" id="adminLoginView">
+    <div class="login-box">
+      <div class="login-title">Admin Login</div>
+      <div class="login-sub">GK Design — Control Panel</div>
+      <div class="login-error" id="loginError">Incorrect email or password.</div>
+      <div class="login-form">
+        <div class="form-group">
+          <label class="form-label">Admin Email</label>
+          <input class="form-input" type="email" id="adminEmail" placeholder="admin@gkdesign.in" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" type="password" id="adminPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+        <button class="btn-submit" style="align-self:stretch;text-align:center;" onclick="doLogin()">Sign In →</button>
+      </div>
+      <p class="hint-text">Default credentials:<br><strong>admin@gkdesign.in</strong> / <strong>admin123</strong></p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD (shown only after successful login) -->
+  <div class="admin-layout" id="adminDashboardView" style="display:none;">
+    <div class="admin-sidebar">
+      <div class="admin-sidebar-logo">GK Design<small>Admin Dashboard</small></div>
+      <button class="admin-nav-btn active" onclick="showPanel('products',this)"><span class="nav-icon">📦</span> All Designs</button>
+      <button class="admin-nav-btn" onclick="showPanel('add',this)"><span class="nav-icon">➕</span> Add New Design</button>
+      <button class="admin-nav-btn" onclick="showPanel('settings',this)"><span class="nav-icon">⚙️</span> Settings</button>
+      <div class="admin-logout-area">
+        <button class="btn-logout" onclick="doLogout()">← Log Out</button>
+      </div>
+    </div>
+
+    <div class="admin-content">
+
+      <!-- Products Panel -->
+      <div class="admin-panel active" id="panel-products">
+        <div class="admin-page-hdr">
+          <h2 class="admin-page-title">All Designs <span id="productCountBadge" style="font-family:'Jost';font-size:0.9rem;color:var(--text-muted);font-weight:300;"></span></h2>
+          <button class="btn-submit" onclick="showPanel('add',document.querySelectorAll('.admin-nav-btn')[1])">+ Add New</button>
+        </div>
+        <div class="admin-products-grid" id="adminProductGrid"></div>
+      </div>
+
+      <!-- Add Panel -->
+      <div class="admin-panel" id="panel-add">
+        <div class="admin-page-hdr">
+          <h2 class="admin-page-title" id="addPanelTitle">Add New Design</h2>
+        </div>
+        <div class="admin-card">
+          <div class="admin-form">
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Product Name *</label><input class="form-input" id="fp-name" placeholder="e.g. Wabi-Sabi Ceramic Vase"></div>
+              <div class="form-group"><label class="form-label">Category *</label><select class="form-input form-select" id="fp-cat"><option value="Furniture">Furniture</option><option value="Home Decor">Home Décor</option><option value="Vases">Vases</option></select></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Price (₹) *</label><input class="form-input" id="fp-price" type="number" placeholder="15000"></div>
+              <div class="form-group"><label class="form-label">Badge (optional)</label><input class="form-input" id="fp-badge" placeholder="New, Sale, Featured..."></div>
+            </div>
+            <div class="form-group"><label class="form-label">Description *</label><textarea class="form-textarea" id="fp-desc" placeholder="Describe the piece, its inspiration, craftsmanship..."></textarea></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Dimensions</label><input class="form-input" id="fp-size" placeholder="H 45cm × W 30cm × D 30cm"></div>
+              <div class="form-group"><label class="form-label">Material</label><input class="form-input" id="fp-material" placeholder="Teak Wood, Ceramic, Marble..."></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">Finish</label><input class="form-input" id="fp-finish" placeholder="Matte, Gloss, Natural Oil..."></div>
+              <div class="form-group"><label class="form-label">Lead Time</label><input class="form-input" id="fp-lead" placeholder="4–6 weeks"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Image URLs (comma-separated)</label>
+              <input class="form-input" id="fp-images" placeholder="https://example.com/img1.jpg, https://example.com/img2.jpg">
+              <p style="font-size:0.68rem;color:var(--text-muted);margin-top:5px;">Multiple URLs = multiple angles on product page. Leave blank to use emoji.</p>
+            </div>
+            <div class="form-group"><label class="form-label">Emoji Placeholder (if no images)</label><input class="form-input" id="fp-emoji" placeholder="🏺 or 🪑 or 🕯️" style="font-size:1.3rem;"></div>
+            <input type="hidden" id="fp-id">
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button class="btn-submit" onclick="saveProduct()">Save Design</button>
+              <button class="btn-cancel" onclick="resetAddForm()">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Panel -->
+      <div class="admin-panel" id="panel-settings">
+        <div class="admin-page-hdr"><h2 class="admin-page-title">Settings</h2></div>
+        <div class="admin-card">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin-bottom:22px;">WhatsApp Contact Number</h3>
+          <div class="form-group" style="max-width:380px;">
+            <label class="form-label">Designer's WhatsApp Number</label>
+            <input class="form-input" id="settings-wa" placeholder="+919876543210">
+          </div>
+          <button class="btn-submit" style="margin-top:18px;" onclick="saveSettings()">Save Settings</button>
+        </div>
+        <div class="admin-card">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin-bottom:22px;">Change Admin Credentials</h3>
+          <div class="admin-form" style="max-width:380px;">
+            <div class="form-group"><label class="form-label">New Email</label><input class="form-input" id="settings-email" type="email" placeholder="admin@gkdesign.in"></div>
+            <div class="form-group"><label class="form-label">New Password</label><input class="form-input" id="settings-newpass" type="password" placeholder="New password"></div>
+            <div class="form-group"><label class="form-label">Confirm Password</label><input class="form-input" id="settings-confirmpass" type="password" placeholder="Repeat password"></div>
+            <button class="btn-submit" onclick="changeCredentials()">Update Credentials</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-box">
+    <div class="modal-title">Edit Design</div>
+    <div class="admin-form">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Product Name</label><input class="form-input" id="ef-name"></div>
+        <div class="form-group"><label class="form-label">Category</label><select class="form-input form-select" id="ef-cat"><option value="Furniture">Furniture</option><option value="Home Decor">Home Décor</option><option value="Vases">Vases</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Price (₹)</label><input class="form-input" id="ef-price" type="number"></div>
+        <div class="form-group"><label class="form-label">Badge</label><input class="form-input" id="ef-badge"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="ef-desc"></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Dimensions</label><input class="form-input" id="ef-size"></div>
+        <div class="form-group"><label class="form-label">Material</label><input class="form-input" id="ef-material"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Finish</label><input class="form-input" id="ef-finish"></div>
+        <div class="form-group"><label class="form-label">Lead Time</label><input class="form-input" id="ef-lead"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Image URLs (comma-separated)</label><input class="form-input" id="ef-images"></div>
+      <div class="form-group"><label class="form-label">Emoji Placeholder</label><input class="form-input" id="ef-emoji" style="font-size:1.3rem;"></div>
+      <input type="hidden" id="ef-id">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-submit" onclick="saveEdit()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// STORAGE KEYS & DEFAULTS
+// ═══════════════════════════════════════
+const CREDS_KEY     = 'gk_admin_creds';
+const PRODUCTS_KEY  = 'gk_products';
+const SETTINGS_KEY  = 'gk_settings';
+
+function getCreds()   { return JSON.parse(localStorage.getItem(CREDS_KEY)  || '{"email":"admin@gkdesign.in","pass":"admin123"}'); }
+function getSettings(){ return JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{"wa":"+919876543210"}'); }
+function saveSettingsData(s){ localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); }
+
+const DEFAULT_PRODUCTS = [
+  { id:1, name:"Wabi-Sabi Ceramic Vase", cat:"Vases", price:12500, desc:"A stunning handthrown ceramic vase inspired by the Japanese philosophy of finding beauty in imperfection. Each glaze crack and natural asymmetry is intentional — a signature of master craftsmanship.", size:"H 38cm × Ø 18cm", material:"Stoneware Ceramic", finish:"Natural Matte Glaze", lead:"2–3 weeks", badge:"Bestseller", emoji:"🏺", images:[] },
+  { id:2, name:"Onyx Teak Side Table", cat:"Furniture", price:48000, desc:"A masterpiece in natural contrast — solid hand-carved teak legs paired with a polished onyx stone top. The grain of the teak and the veining in the stone create a unique, unrepeatable design.", size:"H 56cm × W 50cm × D 50cm", material:"Reclaimed Teak + Black Onyx", finish:"Natural Oil Wax", lead:"6–8 weeks", badge:"New", emoji:"🪑", images:[] },
+  { id:3, name:"Terracotta Candle Ensemble", cat:"Home Decor", price:3800, desc:"A set of three handcrafted terracotta candle holders in graduated heights, each with incised geometric patterns inspired by ancient Indian temple architecture.", size:"H 10/15/20cm (set of 3)", material:"Fired Terracotta", finish:"Unglazed Natural", lead:"1–2 weeks", badge:"", emoji:"🕯️", images:[] },
+  { id:4, name:"Mango Wood Console", cat:"Furniture", price:85000, desc:"Sculpted from a single slab of sustainably harvested mango wood, this console table celebrates the natural drama of the wood grain. The live edge top and hand-shaped legs make each unit entirely one-of-a-kind.", size:"H 82cm × W 140cm × D 40cm", material:"Solid Mango Wood", finish:"Danish Oil + Beeswax", lead:"8–10 weeks", badge:"Bespoke", emoji:"🪵", images:[] },
+  { id:5, name:"Celestial Arc Floor Lamp", cat:"Home Decor", price:22000, desc:"An architectural statement in brushed brass and hand-blown glass. The arc silhouette draws the eye upward while the amber glass diffuses light into warm pools that transform any corner.", size:"H 180cm, Arc W 90cm", material:"Brushed Brass + Hand-blown Glass", finish:"Antique Brass", lead:"4–5 weeks", badge:"Featured", emoji:"💡", images:[] },
+  { id:6, name:"Indigo River Vase", cat:"Vases", price:8900, desc:"Inspired by the flowing waters of Rajasthan's stepwells, this tall vase features hand-painted indigo brushwork on a cream celadon ground. A traditional palette reimagined with contemporary form.", size:"H 52cm × Ø 14cm", material:"Fine Porcelain", finish:"High Gloss Glaze", lead:"3 weeks", badge:"", emoji:"🫙", images:[] },
+];
+
+function getProducts(){
+  const s = localStorage.getItem(PRODUCTS_KEY);
+  if(s) return JSON.parse(s);
+  saveProducts(DEFAULT_PRODUCTS);
+  return DEFAULT_PRODUCTS;
+}
+function saveProducts(p){ localStorage.setItem(PRODUCTS_KEY, JSON.stringify(p)); }
+
+// ═══════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════
+let toastTimer;
+function showToast(msg, duration=3000){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), duration);
+}
+
+// ═══════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════
+let currentFilter = 'All';
+
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  const navEl = document.getElementById('nav-'+page);
+  if(navEl) navEl.classList.add('active');
+  window.scrollTo(0,0);
+
+  if(page==='home')       renderHome();
+  if(page==='collection') renderCollection();
+  if(page==='admin')      initAdminPage();
+}
+
+function toggleMobile(){ document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMobile()  { document.getElementById('mobileMenu').classList.remove('open'); }
+
+function filterAndNavigate(cat){
+  currentFilter = cat;
+  navigate('collection');
+  document.querySelectorAll('.filter-btn').forEach(b=>{
+    const label = b.textContent.trim();
+    b.classList.toggle('active', label===cat || (cat==='Home Decor' && label==='Home Décor'));
+  });
+}
+function setFilter(cat, btn){
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCollection();
+}
+
+// ═══════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════
+function fmtPrice(p){ return '₹'+Number(p).toLocaleString('en-IN'); }
+
+function productCardHTML(prod, onclickStr){
+  const imgTag = prod.images&&prod.images[0]
+    ? `<img src="${prod.images[0]}" alt="${prod.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+    : '';
+  const placeholderStyle = (prod.images&&prod.images[0]) ? 'style="display:none"' : '';
+  const badge = prod.badge ? `<div class="product-badge">${prod.badge}</div>` : '';
+  return `
+    <div class="product-card" onclick="${onclickStr}">
+      <div class="product-card-img">
+        ${imgTag}
+        <div class="product-emoji-placeholder" ${placeholderStyle}>${prod.emoji||'🏺'}</div>
+        ${badge}
+      </div>
+      <div class="product-info">
+        <div class="product-cat">${prod.cat}</div>
+        <div class="product-name">${prod.name}</div>
+        <div class="product-price">${fmtPrice(prod.price)}</div>
+      </div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════
+function renderHome(){
+  const products = getProducts();
+  document.getElementById('heroCount').textContent = products.length;
+  document.getElementById('cat-count-furniture').textContent = products.filter(p=>p.cat==='Furniture').length + ' Pieces';
+  document.getElementById('cat-count-home').textContent = products.filter(p=>p.cat==='Home Decor').length + ' Pieces';
+  document.getElementById('cat-count-vases').textContent = products.filter(p=>p.cat==='Vases').length + ' Pieces';
+  document.getElementById('featuredGrid').innerHTML = products.slice(0,3).map(p=>productCardHTML(p,`openProduct(${p.id})`)).join('');
+}
+
+// ═══════════════════════════════════════
+// COLLECTION
+// ═══════════════════════════════════════
+function renderCollection(){
+  const products = getProducts();
+  const filtered = currentFilter==='All' ? products : products.filter(p=>p.cat===currentFilter);
+  const grid = document.getElementById('collectionGrid');
+  if(!filtered.length){ grid.innerHTML='<div class="no-products">No products in this category yet.</div>'; return; }
+  grid.innerHTML = filtered.map(p=>productCardHTML(p,`openProduct(${p.id})`)).join('');
+}
+
+// ═══════════════════════════════════════
+// PRODUCT DETAIL
+// ═══════════════════════════════════════
+function openProduct(id){
+  const p = getProducts().find(x=>x.id===id);
+  if(!p) return;
+
+  document.getElementById('detailCat').textContent   = p.cat;
+  document.getElementById('detailName').textContent  = p.name;
+  document.getElementById('detailPrice').textContent = fmtPrice(p.price);
+  document.getElementById('detailDesc').textContent  = p.desc||'';
+  document.getElementById('detailSize').textContent     = p.size||'—';
+  document.getElementById('detailMaterial').textContent = p.material||'—';
+  document.getElementById('detailFinish').textContent   = p.finish||'—';
+  document.getElementById('detailLead').textContent     = p.lead||'—';
+
+  // Main image
+  setMainImage(p.images&&p.images[0] ? p.images[0] : '', p.emoji||'🏺');
+
+  // Thumbs — fixed size, show up to 5
+  const angles = (p.images&&p.images.length) ? p.images : [''];
+  document.getElementById('thumbRow').innerHTML = angles.slice(0,5).map((img,i)=>`
+    <div class="thumb ${i===0?'active':''}" onclick="clickThumb(this,'${img.replace(/'/g,"\\'")}','${(p.emoji||'🏺').replace(/'/g,"\\'")}')">
+      ${img ? `<img src="${img}" alt="angle ${i+1}" onerror="this.parentElement.textContent='${p.emoji||'🏺'}'">` : (p.emoji||'🏺')}
+    </div>`).join('');
+
+  // WhatsApp
+  const wa = getSettings().wa||'+919876543210';
+  const waNum = wa.replace(/\D/g,'');
+  const msg = encodeURIComponent(
+    `Hello GK Design! I'm interested in booking:\n\n` +
+    `*${p.name}*\nCategory: ${p.cat}\nPrice: ${fmtPrice(p.price)}\n` +
+    `Size: ${p.size||'N/A'}\nMaterial: ${p.material||'N/A'}\n\n` +
+    `Please let me know availability. Thank you!`
+  );
+  document.getElementById('whatsappBookBtn').href = `https://wa.me/${waNum}?text=${msg}`;
+  navigate('product');
+}
+
+function setMainImage(src, emoji){
+  const box = document.getElementById('mainImgBox');
+  if(src){
+    box.innerHTML = `<img src="${src}" alt="product" onerror="this.parentElement.innerHTML='<div class=\\'main-img-emoji\\'>${emoji}</div>'">`;
+  } else {
+    box.innerHTML = `<div class="main-img-emoji">${emoji}</div>`;
+  }
+}
+function clickThumb(el, imgSrc, emoji){
+  document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  setMainImage(imgSrc, emoji);
+}
+
+// ═══════════════════════════════════════
+// ADMIN — AUTH
+// ═══════════════════════════════════════
+function isLoggedIn(){ return !!sessionStorage.getItem('gk_admin'); }
+
+function showAdminUI(show){
+  // Nav admin link only visible when logged in
+  document.getElementById('nav-admin-item').style.display = show ? 'list-item' : 'none';
+  document.getElementById('mob-admin-item').style.display  = show ? 'block'     : 'none';
+  const av = document.getElementById('adminAvatar');
+  av.style.display = show ? 'flex' : 'none';
+}
+
+function initAdminPage(){
+  if(isLoggedIn()){
+    document.getElementById('adminLoginView').style.display    = 'none';
+    document.getElementById('adminDashboardView').style.display = 'grid';
+    document.getElementById('settings-wa').value = getSettings().wa||'';
+    const creds = getCreds();
+    document.getElementById('settings-email').value = creds.email;
+    renderAdminProducts();
+  } else {
+    document.getElementById('adminLoginView').style.display    = 'flex';
+    document.getElementById('adminDashboardView').style.display = 'none';
+    document.getElementById('loginError').style.display = 'none';
+  }
+}
+
+function doLogin(){
+  const email = document.getElementById('adminEmail').value.trim().toLowerCase();
+  const pass  = document.getElementById('adminPass').value;
+  const creds = getCreds();
+  if(email===creds.email.toLowerCase() && pass===creds.pass){
+    sessionStorage.setItem('gk_admin','1');
+    document.getElementById('loginError').style.display = 'none';
+    showAdminUI(true);
+    initAdminPage();
+    showToast('Welcome back, Admin ✓');
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+    document.getElementById('adminPass').value = '';
+  }
+}
+
+function doLogout(){
+  sessionStorage.removeItem('gk_admin');
+  showAdminUI(false);
+  navigate('home');
+  showToast('Logged out successfully');
+}
+
+// ═══════════════════════════════════════
+// ADMIN — PANELS
+// ═══════════════════════════════════════
+function showPanel(name, btn){
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(name==='add'){ document.getElementById('addPanelTitle').textContent='Add New Design'; resetAddForm(); }
+  if(name==='products') renderAdminProducts();
+}
+
+// ═══════════════════════════════════════
+// ADMIN — PRODUCTS
+// ═══════════════════════════════════════
+function renderAdminProducts(){
+  const products = getProducts();
+  const grid = document.getElementById('adminProductGrid');
+  document.getElementById('productCountBadge').textContent = `(${products.length})`;
+
+  if(!products.length){
+    grid.innerHTML='<p style="color:var(--text-muted);grid-column:1/-1;">No designs yet. Add your first one!</p>';
+    return;
+  }
+  grid.innerHTML = products.map(p=>{
+    const imgTag = p.images&&p.images[0]
+      ? `<img src="${p.images[0]}" alt="${p.name}" onerror="this.style.display='none'">`
+      : '';
+    const badge = p.badge ? `<span class="admin-card-badge">${p.badge}</span>` : '';
+    return `
+      <div class="admin-product-card" id="apc-${p.id}">
+        <div class="admin-card-img">
+          ${imgTag}
+          ${!(p.images&&p.images[0]) ? (p.emoji||'🏺') : ''}
+        </div>
+        <div class="admin-card-body">
+          <div class="admin-card-name" title="${p.name}">${p.name}</div>
+          <div class="admin-card-meta">${p.cat} · ${fmtPrice(p.price)}</div>
+          ${badge}
+        </div>
+        <div class="admin-card-actions">
+          <button class="btn-edit" onclick="openEditModal(${p.id})">Edit</button>
+          <button class="btn-delete" onclick="deleteProduct(${p.id})">Delete</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function saveProduct(){
+  const name  = document.getElementById('fp-name').value.trim();
+  const price = document.getElementById('fp-price').value;
+  if(!name||!price){ showToast('⚠ Name and price are required'); return; }
+  const products = getProducts();
+  const rawImgs  = document.getElementById('fp-images').value;
+  const images   = rawImgs ? rawImgs.split(',').map(s=>s.trim()).filter(Boolean) : [];
+  const newItem = {
+    id: Date.now(),
+    name, cat: document.getElementById('fp-cat').value, price: parseFloat(price),
+    desc:     document.getElementById('fp-desc').value,
+    size:     document.getElementById('fp-size').value,
+    material: document.getElementById('fp-material').value,
+    finish:   document.getElementById('fp-finish').value,
+    lead:     document.getElementById('fp-lead').value,
+    badge:    document.getElementById('fp-badge').value,
+    emoji:    document.getElementById('fp-emoji').value || '🏺',
+    images
+  };
+  products.push(newItem);
+  saveProducts(products);
+  resetAddForm();
+  showPanel('products', document.querySelectorAll('.admin-nav-btn')[0]);
+  showToast('✓ Design added successfully');
+}
+
+function resetAddForm(){
+  ['name','price','badge','desc','size','material','finish','lead','images','emoji'].forEach(f=>{
+    const el=document.getElementById('fp-'+f); if(el) el.value='';
+  });
+  document.getElementById('fp-cat').value = 'Furniture';
+}
+
+function openEditModal(id){
+  const p = getProducts().find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById('ef-id').value       = p.id;
+  document.getElementById('ef-name').value     = p.name;
+  document.getElementById('ef-cat').value      = p.cat;
+  document.getElementById('ef-price').value    = p.price;
+  document.getElementById('ef-badge').value    = p.badge||'';
+  document.getElementById('ef-desc').value     = p.desc||'';
+  document.getElementById('ef-size').value     = p.size||'';
+  document.getElementById('ef-material').value = p.material||'';
+  document.getElementById('ef-finish').value   = p.finish||'';
+  document.getElementById('ef-lead').value     = p.lead||'';
+  document.getElementById('ef-images').value   = (p.images||[]).join(', ');
+  document.getElementById('ef-emoji').value    = p.emoji||'';
+  document.getElementById('editModal').classList.add('open');
+}
+
+function saveEdit(){
+  const id = parseInt(document.getElementById('ef-id').value);
+  const products = getProducts();
+  const idx = products.findIndex(x=>x.id===id);
+  if(idx===-1) return;
+  const rawImgs = document.getElementById('ef-images').value;
+  const updated = {
+    ...products[idx],
+    name:     document.getElementById('ef-name').value,
+    cat:      document.getElementById('ef-cat').value,
+    price:    parseFloat(document.getElementById('ef-price').value),
+    badge:    document.getElementById('ef-badge').value,
+    desc:     document.getElementById('ef-desc').value,
+    size:     document.getElementById('ef-size').value,
+    material: document.getElementById('ef-material').value,
+    finish:   document.getElementById('ef-finish').value,
+    lead:     document.getElementById('ef-lead').value,
+    images:   rawImgs ? rawImgs.split(',').map(s=>s.trim()).filter(Boolean) : [],
+    emoji:    document.getElementById('ef-emoji').value||'🏺',
+  };
+  products[idx] = updated;
+  saveProducts(products);
+
+  // Live update the specific card in admin panel without full re-render
+  const card = document.getElementById('apc-'+id);
+  if(card){
+    const imgTag = updated.images&&updated.images[0]
+      ? `<img src="${updated.images[0]}" alt="${updated.name}" onerror="this.style.display='none'">`
+      : '';
+    const badge = updated.badge ? `<span class="admin-card-badge">${updated.badge}</span>` : '';
+    card.innerHTML = `
+      <div class="admin-card-img">
+        ${imgTag}
+        ${!(updated.images&&updated.images[0]) ? (updated.emoji||'🏺') : ''}
+      </div>
+      <div class="admin-card-body">
+        <div class="admin-card-name" title="${updated.name}">${updated.name}</div>
+        <div class="admin-card-meta">${updated.cat} · ${fmtPrice(updated.price)}</div>
+        ${badge}
+      </div>
+      <div class="admin-card-actions">
+        <button class="btn-edit" onclick="openEditModal(${id})">Edit</button>
+        <button class="btn-delete" onclick="deleteProduct(${id})">Delete</button>
+      </div>`;
+  }
+  closeModal();
+  showToast('✓ Design updated successfully');
+}
+
+function deleteProduct(id){
+  if(!confirm('Delete this design? This cannot be undone.')) return;
+  let products = getProducts().filter(p=>p.id!==id);
+  saveProducts(products);
+  // Remove card from DOM immediately
+  const card = document.getElementById('apc-'+id);
+  if(card){ card.style.opacity='0'; card.style.transform='scale(0.9)'; card.style.transition='all 0.3s'; setTimeout(()=>card.remove(),300); }
+  document.getElementById('productCountBadge').textContent = `(${products.length})`;
+  showToast('Design deleted');
+}
+
+function closeModal(){
+  document.getElementById('editModal').classList.remove('open');
+}
+
+// ═══════════════════════════════════════
+// ADMIN — SETTINGS
+// ═══════════════════════════════════════
+function saveSettings(){
+  const wa = document.getElementById('settings-wa').value.trim();
+  saveSettingsData({...getSettings(), wa});
+  showToast('✓ WhatsApp number saved');
+}
+
+function changeCredentials(){
+  const email = document.getElementById('settings-email').value.trim();
+  const np    = document.getElementById('settings-newpass').value;
+  const cp    = document.getElementById('settings-confirmpass').value;
+  if(!email){ showToast('⚠ Enter an email address'); return; }
+  if(np && np!==cp){ showToast('⚠ Passwords do not match'); return; }
+  const current = getCreds();
+  localStorage.setItem(CREDS_KEY, JSON.stringify({ email, pass: np||current.pass }));
+  document.getElementById('settings-newpass').value='';
+  document.getElementById('settings-confirmpass').value='';
+  showToast('✓ Credentials updated successfully');
+}
+
+// Close modal on backdrop click
+document.getElementById('editModal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+// Restore admin nav if session is alive (e.g. page reload)
+if(isLoggedIn()) showAdminUI(true);
+navigate('home');
+</script>
+</body>
+</html>
